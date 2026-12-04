@@ -1,3 +1,4 @@
+/*
 // ADS I Class Project
 // Chisel Introduction
 //
@@ -35,10 +36,58 @@ class FourBitAdderTester extends AnyFlatSpec with ChiselScalatestTester {
         
       /*
        * TODO: Insert your test cases
-       */  
-        
-      
+       */
+       for (a <- 0 to 15) {
+        for (b <- 0 to 15) {
+
+          dut.io.a.poke(a.U)
+          dut.io.b.poke(b.U)
+
+          if (a + b <= 15) {
+            dut.io.sum.expect((a + b).U)
+            dut.io.carryout.expect(false.B)
+          }
+          else {
+            dut.io.sum.expect((a + b - 16).U)
+            dut.io.carryout.expect(true.B)
+          }
+        }
+       }
     } 
   }
 }
+*/
 
+package adder
+
+import chisel3._
+import chiseltest._
+import org.scalatest.flatspec.AnyFlatSpec
+
+class FourBitAdderTester extends AnyFlatSpec with ChiselScalatestTester {
+
+  "4-bit Adder" should "work" in {
+    test(new FourBitAdder).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+
+      for (a <- 0 to 15) {
+        for (b <- 0 to 15) {
+
+          dut.io.a.poke(a.U)
+          dut.io.b.poke(b.U)
+
+          if (a + b <= 15) {
+            dut.io.sum.expect((a + b).U)
+            dut.io.carryout.expect(false.B)
+          }
+          else {
+            dut.io.sum.expect((a + b - 16).U)
+            dut.io.carryout.expect(true.B)
+          }
+
+          // Advance simulation time
+          dut.clock.step(1)
+        }
+      }
+    }
+  }
+}
