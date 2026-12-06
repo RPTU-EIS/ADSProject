@@ -202,3 +202,256 @@ class ALUAndTest extends AnyFlatSpec with ChiselScalatestTester {
     }
   }
 }
+
+
+// Test OR operation
+class ALUOrTest extends AnyFlatSpec with ChiselScalatestTester {
+
+  "ALU_OR_Tester" should "test OR operation" in {
+
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+
+      dut.clock.setTimeout(0)
+
+      // Test 1: Basic OR
+      dut.io.operandA.poke("h0000000C".U)
+      dut.io.operandB.poke("h0000000A".U)
+      dut.io.operation.poke(ALUOp.OR)
+      dut.io.aluResult.expect("h0000000E".U)
+      println("PASS: Test 1 - Basic OR (0xC | 0xA = 0xE)")
+      dut.clock.step(1)
+
+      // Test 2: OR with zero
+      dut.io.operandA.poke("h12345678".U)
+      dut.io.operandB.poke("h00000000".U)
+      dut.io.aluResult.expect("h12345678".U)
+      println("PASS: Test 2 - OR with zero")
+      dut.clock.step(1)
+
+      // Test 3: OR with all ones
+      dut.io.operandA.poke("h12345678".U)
+      dut.io.operandB.poke("hFFFFFFFF".U)
+      dut.io.aluResult.expect("hFFFFFFFF".U)
+      println("PASS: Test 3 - OR with all ones")
+      dut.clock.step(1)
+
+      // Test 4: Identical operands
+      dut.io.operandA.poke("hAAAAAAAA".U)
+      dut.io.operandB.poke("hAAAAAAAA".U)
+      dut.io.aluResult.expect("hAAAAAAAA".U)
+      println("PASS: Test 4 - Identical operands")
+      dut.clock.step(1)
+
+      // Test 5: Complementary operands
+      dut.io.operandA.poke("h55555555".U)
+      dut.io.operandB.poke("hAAAAAAAA".U)
+      dut.io.aluResult.expect("hFFFFFFFF".U)
+      println("PASS: Test 5 - Complementary operands")
+      dut.clock.step(1)
+
+      // Test 6: Both operands zero
+      dut.io.operandA.poke("h00000000".U)
+      dut.io.operandB.poke("h00000000".U)
+      dut.io.aluResult.expect("h00000000".U)
+      println("PASS: Test 6 - Both operands zero")
+      dut.clock.step(1)
+
+      println("---------------------------------------")
+      println("ALL 6 OR TEST CASES PASSED SUCCESSFULLY")
+      println("---------------------------------------")
+    }
+  }
+}
+
+
+// Test XOR operation
+class ALUXorTest extends AnyFlatSpec with ChiselScalatestTester {
+
+  "ALU_XOR_Tester" should "test XOR operation" in {
+
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+
+      dut.clock.setTimeout(0)
+
+      // Test 1: Basic XOR
+      dut.io.operandA.poke("h0000000C".U)
+      dut.io.operandB.poke("h0000000A".U)
+      dut.io.operation.poke(ALUOp.XOR)
+      dut.io.aluResult.expect("h00000006".U)
+      dut.clock.step(1)
+      println("PASS: Test 1 - Basic XOR")
+
+      // Test 2: XOR with zero
+      dut.io.operandA.poke("h12345678".U)
+      dut.io.operandB.poke("h00000000".U)
+      dut.io.aluResult.expect("h12345678".U)
+      dut.clock.step(1)
+      println("PASS: Test 2 - XOR with zero")
+
+      // Test 3: XOR with all ones
+      dut.io.operandA.poke("h12345678".U)
+      dut.io.operandB.poke("hFFFFFFFF".U)
+      dut.io.aluResult.expect("hEDCBA987".U)
+      dut.clock.step(1)
+      println("PASS: Test 3 - XOR with all ones")
+
+      // Test 4: Identical operands
+      dut.io.operandA.poke("hAAAAAAAA".U)
+      dut.io.operandB.poke("hAAAAAAAA".U)
+      dut.io.aluResult.expect("h00000000".U)
+      dut.clock.step(1)
+      println("PASS: Test 4 - Identical operands")
+
+      // Test 5: Complementary operands
+      dut.io.operandA.poke("h55555555".U)
+      dut.io.operandB.poke("hAAAAAAAA".U)
+      dut.io.aluResult.expect("hFFFFFFFF".U)
+      dut.clock.step(1)
+      println("PASS: Test 5 - Complementary operands")
+
+      // Test 6: Both operands zero
+      dut.io.operandA.poke("h00000000".U)
+      dut.io.operandB.poke("h00000000".U)
+      dut.io.aluResult.expect("h00000000".U)
+      dut.clock.step(1)
+      println("PASS: Test 6 - Both operands zero")
+
+      println("---------------------------------------")
+      println("ALL 6 XOR TEST CASES PASSED SUCCESSFULLY")
+      println("---------------------------------------")
+    }
+  }
+}
+
+// Test SLL operation
+class ALUSllTest extends AnyFlatSpec with ChiselScalatestTester {
+
+  "ALU_SLL_Tester" should "test SLL operation" in {
+
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+
+      dut.clock.setTimeout(0)
+
+      // Test 1: Basic left shift
+      dut.io.operandA.poke("h00000005".U)
+      dut.io.operandB.poke(2.U)
+      dut.io.operation.poke(ALUOp.SLL)
+      dut.io.aluResult.expect("h00000014".U)
+      dut.clock.step(1)
+      println("PASS: Test 1 - Basic left shift")
+
+      // Test 2: Shift by zero
+      dut.io.operandA.poke("h12345678".U)
+      dut.io.operandB.poke(0.U)
+      dut.io.aluResult.expect("h12345678".U)
+      dut.clock.step(1)
+      println("PASS: Test 2 - Shift by zero")
+
+      // Test 3: Maximum effective shift amount
+      dut.io.operandA.poke("h00000001".U)
+      dut.io.operandB.poke(31.U)
+      dut.io.aluResult.expect("h80000000".U)
+      dut.clock.step(1)
+      println("PASS: Test 3 - Shift by 31")
+
+      // Test 4: Overflow truncation
+      dut.io.operandA.poke("h80000000".U)
+      dut.io.operandB.poke(1.U)
+      dut.io.aluResult.expect("h00000000".U)
+      dut.clock.step(1)
+      println("PASS: Test 4 - Overflow truncation")
+
+      // Test 5: Shift amount masking (32)
+      dut.io.operandA.poke("h12345678".U)
+      dut.io.operandB.poke(32.U)
+      dut.io.aluResult.expect("h12345678".U)
+      dut.clock.step(1)
+      println("PASS: Test 5 - Shift by 32")
+
+      // Test 6: Shift amount masking (33)
+      dut.io.operandA.poke("h00000001".U)
+      dut.io.operandB.poke(33.U)
+      dut.io.aluResult.expect("h00000002".U)
+      dut.clock.step(1)
+      println("PASS: Test 6 - Shift by 33")
+
+      // Test 7: Shifting a zero operand
+      dut.io.operandA.poke("h00000000".U)
+      dut.io.operandB.poke(5.U)
+      dut.io.aluResult.expect("h00000000".U)
+      dut.clock.step(1)
+      println("PASS: Test 7 - Shifting zero")
+
+      println("---------------------------------------")
+      println("ALL 7 SLL TEST CASES PASSED SUCCESSFULLY")
+      println("---------------------------------------")
+    }
+  }
+}
+
+
+// Test SRL operation
+class ALUSrlTest extends AnyFlatSpec with ChiselScalatestTester {
+
+  "ALU_SRL_Tester" should "test SRL operation" in {
+
+    test(new ALU).withAnnotations(Seq(WriteVcdAnnotation)) { dut =>
+
+      dut.clock.setTimeout(0)
+
+      // Test 1: Basic right shift
+      dut.io.operandA.poke("h00000014".U)
+      dut.io.operandB.poke(2.U)
+      dut.io.operation.poke(ALUOp.SRL)
+      dut.io.aluResult.expect("h00000005".U)
+      dut.clock.step(1)
+      println("PASS: Test 1 - Basic right shift")
+
+      // Test 2: Shift by zero
+      dut.io.operandA.poke("h12345678".U)
+      dut.io.operandB.poke(0.U)
+      dut.io.aluResult.expect("h12345678".U)
+      dut.clock.step(1)
+      println("PASS: Test 2 - Shift by zero")
+
+      // Test 3: Maximum effective shift amount
+      dut.io.operandA.poke("h80000000".U)
+      dut.io.operandB.poke(31.U)
+      dut.io.aluResult.expect("h00000001".U)
+      dut.clock.step(1)
+      println("PASS: Test 3 - Shift by 31")
+
+      // Test 4: Logical zero filling
+      dut.io.operandA.poke("hFFFFFFFF".U)
+      dut.io.operandB.poke(1.U)
+      dut.io.aluResult.expect("h7FFFFFFF".U)
+      dut.clock.step(1)
+      println("PASS: Test 4 - Logical zero filling")
+
+      // Test 5: Shift amount masking (32)
+      dut.io.operandA.poke("h12345678".U)
+      dut.io.operandB.poke(32.U)
+      dut.io.aluResult.expect("h12345678".U)
+      dut.clock.step(1)
+      println("PASS: Test 5 - Shift by 32")
+
+      // Test 6: Shift amount masking (33)
+      dut.io.operandA.poke("h80000000".U)
+      dut.io.operandB.poke(33.U)
+      dut.io.aluResult.expect("h40000000".U)
+      dut.clock.step(1)
+      println("PASS: Test 6 - Shift by 33")
+
+      // Test 7: Shifting a zero operand
+      dut.io.operandA.poke("h00000000".U)
+      dut.io.operandB.poke(5.U)
+      dut.io.aluResult.expect("h00000000".U)
+      dut.clock.step(1)
+      println("PASS: Test 7 - Shifting zero")
+
+      println("---------------------------------------")
+      println("ALL 7 SRL TEST CASES PASSED SUCCESSFULLY")
+      println("---------------------------------------")
+    }
+  }
+}
