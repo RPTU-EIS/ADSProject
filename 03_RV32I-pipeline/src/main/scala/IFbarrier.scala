@@ -31,8 +31,15 @@ import chisel3._
 class IFBarrier extends Module {
   val io = IO(new Bundle {
     //ToDo: Add I/O ports
+    val inInstr = Input(UInt(32.W))
+    val outInstr = Output(UInt(32.W))
   })
 
 //ToDo: Add your implementation according to the specification above here 
-
+    //holds instruction between pipeline stages
+    val instrReg = RegInit(0.U(32.W))
+    //Save input signals to a register 
+    //and output them in the following clock cycle
+    instrReg := io.inInstr
+    io.outInstr := instrReg 
 }

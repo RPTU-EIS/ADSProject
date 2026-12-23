@@ -42,8 +42,20 @@ import chisel3.util.experimental.loadMemoryFromFile
 class IF (BinaryFile: String) extends Module {
   val io = IO(new Bundle {
     // ToDo: Add I/O ports
+    val instr = Output(UInt(32.W))
   })
 
-//ToDo: Add your implementation according to the specification above here 
-  
+//ToDo: Add your implementation according to the specification above here
+    //program counter : initialized to zero
+    val PC = RegInit(0.U(32.W))
+    //instruction memory with 4096 32-bit
+    val IMem = Mem(4096, UInt(32.W))
+    // Load instructions from binary file
+    //using import file
+    loadMemoryFromFile(IMem, BinaryFile)
+    //fetch instruction - 4096 entry -> require 12 bit address
+    // PC(13,2) == shift right by 2 bits, because one word = 4 byte
+    io.instr := IMem(PC(13, 2))   
+    //increment PC
+    PC := PC + 4.U
 }
