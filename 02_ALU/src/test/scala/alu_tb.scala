@@ -24,16 +24,16 @@ class ALUAddTest extends AnyFlatSpec with ChiselScalatestTester {
 
       //ToDo: add more test cases for ADD operation
       // Test 1: Basic addition
-      dut.io.operandA.poke(10.U)
-      dut.io.operandB.poke(10.U)
+      dut.io.operandA.poke(BigInt("FFFFFFEC", 16).U) // -20
+      dut.io.operandB.poke(30.U)
       dut.io.operation.poke(ALUOp.ADD)
-      dut.io.aluResult.expect(20.U)
+      dut.io.aluResult.expect(10.U)
 
       // Test 2: Addition with zero
-      dut.io.operandA.poke(0.U)
-      dut.io.operandB.poke(15.U)
+      dut.io.operandA.poke(BigInt("FFFFFFFF",16).U) //-1
+      dut.io.operandB.poke(1.U) // 1
       dut.io.operation.poke(ALUOp.ADD)
-      dut.io.aluResult.expect(15.U)
+      dut.io.aluResult.expect(0.U)
 
       // Test 3: Both operands are zero
       dut.io.operandA.poke(0.U)
@@ -58,6 +58,12 @@ class ALUAddTest extends AnyFlatSpec with ChiselScalatestTester {
       dut.io.operandB.poke(1000000000L.U)
       dut.io.operation.poke(ALUOp.ADD)
       dut.io.aluResult.expect(2000000000L.U)
+
+      // Test 7: Addition of -1 + -1 = -2
+      dut.io.operandA.poke(BigInt("FFFFFFFF", 16).U) //-1
+      dut.io.operandB.poke(BigInt("FFFFFFFF", 16).U) // -1
+      dut.io.operation.poke(ALUOp.ADD)
+      dut.io.aluResult.expect(BigInt("FFFFFFFE", 16).U) //-2
     }
   }
 }
@@ -84,7 +90,7 @@ class ALUSubTest extends AnyFlatSpec with ChiselScalatestTester {
       dut.io.operandA.poke(5.U)
       dut.io.operandB.poke(10.U)
       dut.io.operation.poke(ALUOp.SUB)
-      dut.io.aluResult.expect(BigInt("FFFFFFFB", 16).U)
+      dut.io.aluResult.expect(BigInt("FFFFFFFB", 16).U) //-5
 
       // Test 3: Subtracting from zero
       // 0 - 15 = -15
@@ -101,11 +107,11 @@ class ALUSubTest extends AnyFlatSpec with ChiselScalatestTester {
       dut.io.aluResult.expect(0.U)
 
       // Test 5: Maximum unsigned value minus one
-      // 0xFFFFFFFF - 1 = 0xFFFFFFFE
+      // 0xFFFFFFFF(-1) - 1 = 0xFFFFFFFE (-2)
       dut.io.operandA.poke(BigInt("FFFFFFFF", 16).U)
       dut.io.operandB.poke(1.U)
       dut.io.operation.poke(ALUOp.SUB)
-      dut.io.aluResult.expect(BigInt("FFFFFFFE", 16).U)
+      dut.io.aluResult.expect(BigInt("FFFFFFFE", 16).U) // -2
 
       // Test 6: Maximum positive signed integer minus one
       // 2147483647 - 1 = 2147483646
