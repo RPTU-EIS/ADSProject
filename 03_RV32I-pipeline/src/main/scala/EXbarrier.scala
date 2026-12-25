@@ -34,5 +34,33 @@ import chisel3._
 // EX-Barrier
 // -----------------------------------------
 
-//ToDo: Add your implementation according to the specification above here 
+//ToDo: Add your implementation according to the specification above here
+class EXBarrier extends Module {
+  val io = IO(new Bundle {
+    // Inputs from EX stage
+    val inAluResult = Input(UInt(32.W))
+    val inRD = Input(UInt(5.W))
+    val inXcptInvalid = Input(Bool())
+
+    // Outputs to MEM stage
+    val outAluResult = Output(UInt(32.W))
+    val outRD = Output(UInt(5.W))
+    val outXcptInvalid = Output(Bool())
+  })
+
+  // Internal pipeline registers
+  val aluResultReg = RegInit(0.U(32.W))
+  val rdReg = RegInit(0.U(5.W))
+  val exceptionReg = RegInit(false.B)
+
+  // Capture inputs at the rising clock edge
+  aluResultReg := io.inAluResult
+  rdReg := io.inRD
+  exceptionReg := io.inXcptInvalid
+
+  // Send registered values to MEM stage
+  io.outAluResult := aluResultReg
+  io.outRD := rdReg
+  io.outXcptInvalid := exceptionReg
+}
 

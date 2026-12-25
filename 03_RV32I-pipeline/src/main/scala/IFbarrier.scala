@@ -40,6 +40,6 @@ class IFBarrier extends Module {
     val instrReg = RegInit(0.U(32.W))
     //Save input signals to a register 
     //and output them in the following clock cycle
-    instrReg := io.inInstr
-    io.outInstr := instrReg 
+    instrReg := io.inInstr // receives the 32-bit instruction from the IF stage
+    io.outInstr := instrReg // sends the registered instruction to the ID stage
 }

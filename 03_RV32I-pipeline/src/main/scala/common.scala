@@ -25,6 +25,21 @@ import chisel3.experimental.ChiselEnum
 
 // -----------------------------------------
 // Global Definitions and Data Types
+
+
+object uopc extends ChiselEnum {
+  // R-type instructions
+  val ADD, SUB, AND, OR, XOR = Value
+  val SLL, SRL, SRA, SLT, SLTU = Value
+
+  // I-type instructions
+  val ADDI, ANDI, ORI, XORI = Value
+  val SLLI, SRLI, SRAI, SLTI, SLTIU = Value
+
+  // Default operation
+  val NOP = Value
+}
+
 // -----------------------------------------
 
 //ToDo: Add your implementation according to the specification above here 
